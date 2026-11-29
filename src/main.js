@@ -44,7 +44,7 @@ function render() {
     <section class="shell">
       <nav class="nav" aria-label="Main navigation">
         <a class="brand" href="#top" aria-label="CalmStart home"><span class="brand-mark">✦</span>calmstart</a>
-        <div class="nav-status"><span class="status-dot"></span><span>experiment live</span></div>
+        <div class="nav-status"><span class="status-dot"></span><span>${experiment.source === 'flagsmith' ? 'winner rolled out' : 'guided demo'}</span></div>
         <a class="quiet-link" href="#experiment">See the evidence <span>↓</span></a>
       </nav>
 
@@ -107,8 +107,8 @@ function render() {
           <article class="result-card">
             <div class="result-top"><span class="label">Verified decision signal</span><span class="demo-pill">HACKATHON SIMULATION</span></div>
             <div class="winner-line"><span class="winner-star">✦</span><div><strong>Compass won</strong><small>Flagsmith has enough evidence to roll it out.</small></div></div>
-            <div class="bar-row"><div><span>Pulse · 121 people</span><b>32.2%</b></div><div class="bar"><i class="pulse-bar"></i></div></div>
-            <div class="bar-row"><div><span>Compass · 119 people</span><b>41.2%</b></div><div class="bar"><i class="compass-bar"></i></div></div>
+            <div class="bar-row"><div><span>Pulse / control</span><b>32.2%</b></div><div class="bar"><i class="pulse-bar"></i></div></div>
+            <div class="bar-row"><div><span>Compass / winner</span><b>41.2%</b></div><div class="bar"><i class="compass-bar"></i></div></div>
             <div class="signal"><strong>98%</strong><span>chance Compass wins<br />+36.4% lift vs control</span></div>
             <p class="result-foot">Verified in Flagsmith: 241 enrolled identities. Traffic is transparently simulated for the hackathon; the exposure and conversion events are real SDK events.</p>
           </article>
