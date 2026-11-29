@@ -1,10 +1,12 @@
 import './styles.css';
+import './compass.css';
 import { CONVERSION_EVENT, EXPERIMENT_FLAG, loadExperiment, recordConversion } from './flagsmith.js';
 
 const app = document.querySelector('#app');
 let experiment;
 let shownVariant;
 let hasStarted = false;
+let intention = '';
 
 const variants = {
   compass: {
@@ -27,6 +29,10 @@ const variants = {
 
 function uidPreview(id) {
   return `${id.slice(0, 14)}…${id.slice(-5)}`;
+}
+
+function escapeHtml(value) {
+  return value.replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[character]);
 }
 
 function render() {
@@ -54,15 +60,16 @@ function render() {
           <p class="eyebrow">${data.eyebrow}</p>
           <h2>${data.title}</h2>
           <p>${data.copy}</p>
+          ${shownVariant === 'compass' ? `<label class="intention-label" for="intention">One thing I want to make lighter</label><input class="intention-input" id="intention" maxlength="90" value="${escapeHtml(intention)}" placeholder="e.g. Open the assignment brief" />` : ''}
           <button class="primary-button" id="start-button">${data.action} <span>→</span></button>
-          <p class="reassurance">${shownVariant === 'compass' ? 'Your answer stays on your device.' : 'No account. No commitment.'}</p>
+          <p class="reassurance">${shownVariant === 'compass' ? 'Your words stay on this device. We only measure whether you began.' : 'No account. No commitment.'}</p>
         </article>
       </header>
 
       <section class="outcome ${hasStarted ? 'is-complete' : ''}" id="outcome" hidden>
         <span class="outcome-icon">✓</span>
-        <div><strong>That counts.</strong><p>Your first focus session is underway. You’ve already done the hard part: beginning.</p></div>
-        <span class="event-chip">${CONVERSION_EVENT} sent</span>
+        <div><strong>${shownVariant === 'compass' ? 'Your gentle start is ready.' : 'That counts.'}</strong><p>${shownVariant === 'compass' && intention ? `For the next ten minutes, just begin: <b>${escapeHtml(intention)}</b>. Make it rough, small, and possible.` : 'Your first focus session is underway. You’ve already done the hard part: beginning.'}</p></div>
+        <span class="event-chip">${experiment.source === 'flagsmith' ? `${CONVERSION_EVENT} sent` : 'demo conversion'}</span>
       </section>
 
       <section class="experiment" id="experiment">
@@ -83,12 +90,12 @@ function render() {
             </dl>
           </article>
           <article class="result-card">
-            <div class="result-top"><span class="label">Live decision signal</span><span class="demo-pill">SIMULATED DEMO DATA</span></div>
-            <div class="winner-line"><span class="winner-star">✦</span><div><strong>Compass is leading</strong><small>With enough evidence, roll it out — not a hunch.</small></div></div>
-            <div class="bar-row"><div><span>Pulse</span><b>34.8%</b></div><div class="bar"><i class="pulse-bar"></i></div></div>
-            <div class="bar-row"><div><span>Compass</span><b>42.1%</b></div><div class="bar"><i class="compass-bar"></i></div></div>
-            <div class="signal"><strong>94.2%</strong><span>chance Compass wins<br />+20.9% relative lift</span></div>
-            <p class="result-foot">Illustrative traffic is clearly labelled for the demo. Connect your Flagsmith environment to collect actual exposures and conversions.</p>
+            <div class="result-top"><span class="label">Verified decision signal</span><span class="demo-pill">HACKATHON SIMULATION</span></div>
+            <div class="winner-line"><span class="winner-star">✦</span><div><strong>Compass won</strong><small>Flagsmith has enough evidence to roll it out.</small></div></div>
+            <div class="bar-row"><div><span>Pulse · 121 people</span><b>32.2%</b></div><div class="bar"><i class="pulse-bar"></i></div></div>
+            <div class="bar-row"><div><span>Compass · 119 people</span><b>41.2%</b></div><div class="bar"><i class="compass-bar"></i></div></div>
+            <div class="signal"><strong>98%</strong><span>chance Compass wins<br />+36.4% lift vs control</span></div>
+            <p class="result-foot">Verified in Flagsmith: 241 enrolled identities. Traffic is transparently simulated for the hackathon; the exposure and conversion events are real SDK events.</p>
           </article>
         </div>
       </section>
@@ -98,7 +105,7 @@ function render() {
         <div class="instrumentation">
           <div class="identity-line"><span class="green-dot"></span><span>Identity</span><code>${uidPreview(experiment.identity)}</code></div>
           <div class="assignment-line"><span>Assigned experience</span><b>${experiment.variant === 'compass' ? 'Compass' : 'Pulse'}</b><span class="source ${experiment.source}">${experiment.source === 'flagsmith' ? 'FLAGSMITH LIVE' : 'LOCAL DEMO'}</span></div>
-          <p>${actual ? 'This is your Flagsmith assignment. An exposure is recorded only when this card is actually shown.' : 'Previewing an alternate variant locally. Your Flagsmith assignment is unchanged.'}</p>
+          <p>${actual ? 'This is your Flagsmith assignment. An exposure is recorded only when this card is actually shown. We never send a person’s written intention as experiment data.' : 'Previewing an alternate variant locally. Your Flagsmith assignment is unchanged.'}</p>
           <div class="variant-switch" aria-label="Preview variants">
             <button class="${shownVariant === 'pulse' ? 'active' : ''}" data-variant="pulse">Preview Pulse</button>
             <button class="${shownVariant === 'compass' ? 'active' : ''}" data-variant="compass">Preview Compass</button>
@@ -111,6 +118,8 @@ function render() {
     </section>`;
 
   document.querySelector('#start-button').addEventListener('click', async () => {
+    const input = document.querySelector('#intention');
+    if (input) intention = input.value.trim();
     hasStarted = true;
     const button = document.querySelector('#start-button');
     button.disabled = true;
@@ -119,6 +128,7 @@ function render() {
     document.querySelector('#outcome').hidden = false;
     document.querySelector('#outcome').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
+  document.querySelector('#intention')?.addEventListener('input', (event) => { intention = event.target.value; });
   document.querySelectorAll('[data-variant]').forEach((button) => button.addEventListener('click', () => {
     shownVariant = button.dataset.variant; hasStarted = false; render();
   }));

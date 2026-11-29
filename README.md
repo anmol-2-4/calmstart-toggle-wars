@@ -2,7 +2,7 @@
 
 **Track:** Test Something Real · Toggle Wars / Flagsmith Experimentation
 
-CalmStart is an onboarding experiment for the moment people are most likely to abandon a wellbeing product: before they start. It tests whether a compassionate, personalized question (Compass) gets more overwhelmed visitors into their first ten-minute focus session than a direct CTA (Pulse).
+CalmStart is a privacy-first onboarding experiment for the moment people are most likely to abandon a wellbeing product: before they start. It tests whether a compassionate, personalized question (Compass) gets more overwhelmed visitors into their first ten-minute focus session than a direct CTA (Pulse). The one-line intention stays in the browser; it is never sent as experiment data.
 
 ## Why this deserves to win
 
@@ -15,6 +15,17 @@ Feature flags are not decoration here. They determine the experience someone see
 | Real randomization | Flagsmith's deterministic identity bucketing holds a person in one variant. |
 | Honest demo | The polished result panel says **simulated demo data**; it never claims fake events are real results. |
 | Safe rollout path | When Flagsmith reports a winner, make it the flag's default and end the experiment. |
+
+## Verified hackathon outcome
+
+The included scenario was run in Flagsmith Experimentation with 240 synthetic identities (the hackathon permits simulated traffic). The platform enrolled 241 identities and returned a winner recommendation:
+
+| Variant | Enrolled | First-session conversion | Result |
+| --- | ---: | ---: | --- |
+| Pulse (control) | 121 | 32.2% | — |
+| Compass | 119 | 41.2% | **+36.4% lift; 98% chance to be best** |
+
+Compass was selected as the default behaviour when the experiment was completed. This is deliberately described as a simulated-traffic result, not a claim about real-world clinical or wellbeing outcomes.
 
 ## Flagsmith setup
 

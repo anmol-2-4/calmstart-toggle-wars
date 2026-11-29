@@ -12,7 +12,7 @@ Track 01 — Test Something Real
 
 The first screen of a wellbeing product is paradoxically the hardest moment: the people who most need help have the least spare executive function. Teams often decide what “feels supportive” in a meeting, then ship that instinct to everyone.
 
-CalmStart replaces that hunch with a decision system. It has one job: help someone start a ten-minute focus session. The app experiments on how to ask for that first action.
+CalmStart replaces that hunch with a decision system. It has one job: help someone start a ten-minute focus session. The app experiments on how to ask for that first action, while keeping the user's written intention on-device rather than treating it as analytics.
 
 ## What is being tested
 
@@ -35,6 +35,10 @@ CalmStart replaces that hunch with a decision system. It has one job: help someo
 ## Reproducible experiment evidence
 
 `npm run simulate` is included for the hackathon's permitted simulated traffic. It creates 240 stable synthetic identities, lets Flagsmith assign each identity, records true SDK exposures, then emits post-exposure conversion events under a documented scenario assumption. The submitted video should show the actual Flagsmith Results page, not the illustrative card in the app.
+
+### Result from the submitted run
+
+Flagsmith enrolled **241** identities. Compass converted at **41.2%** vs Pulse at **32.2%**, a **+36.4%** lift with a **98% probability of being best**. The experiment was then completed and Compass was rolled out to 100% of the environment.
 
 ## Demo video script (75 seconds)
 

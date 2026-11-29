@@ -1,0 +1,26 @@
+.intention-label {
+  display: block;
+  color: #59786a;
+  font: 10px 'DM Mono';
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin: 13px 0 7px;
+}
+
+.intention-input {
+  width: 100%;
+  border: 1px solid #b7c7b9;
+  border-radius: 2px;
+  background: #fffdf7;
+  padding: 11px 12px;
+  color: #18382f;
+  outline: none;
+  font: 13px 'DM Sans';
+}
+
+.intention-input:focus {
+  border-color: #407a62;
+  box-shadow: 0 0 0 3px rgba(64, 122, 98, .12);
+}
+
+.intention-input::placeholder { color: #9aaca0; }
