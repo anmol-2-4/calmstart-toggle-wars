@@ -1,5 +1,6 @@
 import './styles.css';
 import './compass.css';
+import './demo.css';
 import { CONVERSION_EVENT, EXPERIMENT_FLAG, loadExperiment, recordConversion } from './flagsmith.js';
 
 const app = document.querySelector('#app');
@@ -7,6 +8,7 @@ let experiment;
 let shownVariant;
 let hasStarted = false;
 let intention = '';
+let demoNote = 'These controls are safe local previews. They never overwrite a person’s live Flagsmith assignment.';
 
 const variants = {
   compass: {
@@ -52,6 +54,7 @@ function render() {
           <h1>Start soft.<br /><em>Stay with it.</em></h1>
           <p class="hero-intro">CalmStart helps people move from “I can’t begin” to one kind, concrete next step.</p>
           <div class="proof-row"><span class="proof-avatar">✦</span><span>Designed for the moment motivation is lowest.</span></div>
+          <button class="secondary-button" id="demo-launch">Take the 45-second walkthrough <span>↓</span></button>
         </div>
         <div class="orb orb-one"></div><div class="orb orb-two"></div>
         <article class="onboarding-card" aria-live="polite">
@@ -70,6 +73,18 @@ function render() {
         <span class="outcome-icon">✓</span>
         <div><strong>${shownVariant === 'compass' ? 'Your gentle start is ready.' : 'That counts.'}</strong><p>${shownVariant === 'compass' && intention ? `For the next ten minutes, just begin: <b>${escapeHtml(intention)}</b>. Make it rough, small, and possible.` : 'Your first focus session is underway. You’ve already done the hard part: beginning.'}</p></div>
         <span class="event-chip">${experiment.source === 'flagsmith' ? `${CONVERSION_EVENT} sent` : 'demo conversion'}</span>
+      </section>
+
+      <section class="demo-guide" id="demo-guide" aria-label="Guided product demo">
+        <div class="demo-guide-head">
+          <div><p class="label">Guided demo</p><h2>See how CalmStart<br />makes a decision.</h2></div>
+          <p class="demo-note" id="demo-note">${demoNote}</p>
+        </div>
+        <div class="demo-steps">
+          <article class="demo-step"><span class="demo-number">01 / ASSIGN</span><h3>Hold the experience steady.</h3><p>Flagsmith gives each anonymous visitor one deterministic version, so exposure and outcome can be fairly joined.</p><button class="demo-action" data-demo="compare">Compare Pulse and Compass →</button></article>
+          <article class="demo-step"><span class="demo-number">02 / EXPERIENCE</span><h3>Make one small thing easier.</h3><p>Compass asks for a single intention, then turns it into a gentle, ten-minute start. That text stays on-device.</p><button class="demo-action" data-demo="compass">Try Compass now →</button></article>
+          <article class="demo-step"><span class="demo-number">03 / DECIDE</span><h3>Ship evidence, not instinct.</h3><p>Only a first-session start is measured. Flagsmith reports the winner, then the same flag rolls it out without a redeploy.</p><button class="demo-action" data-demo="evidence">See the verified result →</button></article>
+        </div>
       </section>
 
       <section class="experiment" id="experiment">
@@ -129,6 +144,24 @@ function render() {
     document.querySelector('#outcome').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
   document.querySelector('#intention')?.addEventListener('input', (event) => { intention = event.target.value; });
+  document.querySelector('#demo-launch').addEventListener('click', () => document.querySelector('#demo-guide').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  document.querySelectorAll('[data-demo]').forEach((button) => button.addEventListener('click', () => {
+    const action = button.dataset.demo;
+    if (action === 'compare') {
+      shownVariant = 'pulse';
+      demoNote = 'You are viewing Pulse, the direct control. Use the preview controls below to compare it with Compass.';
+      render();
+      document.querySelector('#top').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (action === 'compass') {
+      shownVariant = 'compass';
+      demoNote = 'Compass is now previewed. Add any small task—the text never becomes analytics.';
+      render();
+      document.querySelector('#top').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => document.querySelector('#intention')?.focus(), 450);
+    }
+    if (action === 'evidence') document.querySelector('#experiment').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
   document.querySelectorAll('[data-variant]').forEach((button) => button.addEventListener('click', () => {
     shownVariant = button.dataset.variant; hasStarted = false; render();
   }));

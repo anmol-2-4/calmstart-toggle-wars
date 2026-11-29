@@ -27,6 +27,10 @@ The included scenario was run in Flagsmith Experimentation with 240 synthetic id
 
 Compass was selected as the default behaviour when the experiment was completed. This is deliberately described as a simulated-traffic result, not a claim about real-world clinical or wellbeing outcomes.
 
+## Guided demo in the product
+
+The website includes a 45-second guided walkthrough for reviewers and first-time visitors. It explains deterministic assignment, lets them safely preview both variants, shows the privacy boundary around the Compass intention, and takes them to the verified Flagsmith outcome.
+
 ## Flagsmith setup
 
 1. Create a client-side Flagsmith environment and enable its warehouse/Event collection.
