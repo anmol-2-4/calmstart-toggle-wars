@@ -24,3 +24,6 @@
 }
 
 .intention-input::placeholder { color: #9aaca0; }
+
+/* The global .outcome display rule must not override semantic hidden state. */
+[hidden] { display: none !important; }

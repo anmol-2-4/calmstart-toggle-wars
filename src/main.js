@@ -166,6 +166,11 @@ function render() {
     shownVariant = button.dataset.variant; hasStarted = false; render();
   }));
   document.querySelector('#reset-preview').addEventListener('click', () => { shownVariant = experiment.variant; hasStarted = false; render(); });
+
+  const requestedView = new URLSearchParams(window.location.search).get('view');
+  if (['demo-guide', 'experiment'].includes(requestedView)) {
+    requestAnimationFrame(() => document.getElementById(requestedView)?.scrollIntoView({ block: 'start' }));
+  }
 }
 
 experiment = await loadExperiment();
